@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Predictive Resource Allocation & Supply Chain Optimization Dashboard — Interactive analytics for shipping cost optimization and agent-based simulation.">
+    <title>Supply Chain Optimization | BI Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+    <!-- ═══ Navigation ═══ -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">◆</span>
+            <span class="nav-title">Supply Chain Intelligence</span>
+        </div>
+        <div class="nav-toggle" id="scenarioToggle">
+            <span class="toggle-label" id="toggleLabel">Pre-Optimization</span>
+            <label class="switch">
+                <input type="checkbox" id="optimizationToggle" checked>
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label active" id="toggleLabelPost">Optimized</span>
+        </div>
+        <div class="nav-links">
+            <a href="#overview" class="nav-link active">Overview</a>
+            <a href="#freight" class="nav-link">Freight</a>
+            <a href="#simulation" class="nav-link">Simulation</a>
+            <a href="#optimization" class="nav-link">LP Solution</a>
+        </div>
+    </nav>
+
+    <!-- ═══ Executive Summary Banner ═══ -->
+    <section class="executive-summary" id="executiveSummary">
+        <div class="summary-badge">📊 Executive Summary</div>
+        <p id="summaryText" class="summary-text">Loading analysis...</p>
+    </section>
+
+    <!-- ═══ KPI Cards ═══ -->
+    <section class="kpi-section" id="overview">
+        <div class="kpi-grid">
+            <div class="kpi-card" id="kpiSavings">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="totalSavings">$0</span>
+                    <span class="kpi-label">Total Savings</span>
+                </div>
+                <div class="kpi-trend positive">↑ Optimized</div>
+            </div>
+            <div class="kpi-card" id="kpiOptimalZ">
+                <div class="kpi-icon">🎯</div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="optimalZ">Z = 0</span>
+                    <span class="kpi-label">Optimal Profit</span>
+                </div>
+                <div class="kpi-trend positive">Max LP</div>
+            </div>
+            <div class="kpi-card" id="kpiReduction">
+                <div class="kpi-icon">📉</div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="pctReduction">0%</span>
+                    <span class="kpi-label">Cost Reduction</span>
+                </div>
+                <div class="kpi-trend positive">↓ Costs</div>
+            </div>
+            <div class="kpi-card" id="kpiShipments">
+                <div class="kpi-icon">🚢</div>
+                <div class="kpi-content">
+                    <span class="kpi-value" id="shipmentCount">0</span>
+                    <span class="kpi-label">Total Shipments</span>
+                </div>
+                <div class="kpi-trend neutral">90 days</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Charts Grid ═══ -->
+    <section class="charts-section">
+        <!-- Row 1: Freight + Warehouse -->
+        <div class="chart-row">
+            <div class="chart-card large" id="freight">
+                <div class="chart-header">
+                    <h3>📈 Shipping Cost Trends — 30-Day Moving Average</h3>
+                    <span class="chart-badge">Window Function: AVG() OVER</span>
+                </div>
+                <canvas id="freightChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>🏭 Warehouse Utilization</h3>
+                    <span class="chart-badge">RANK() OVER</span>
+                </div>
+                <canvas id="warehouseChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Row 2: Cumulative Spend + LP Solution -->
+        <div class="chart-row">
+            <div class="chart-card large">
+                <div class="chart-header">
+                    <h3>💵 Cumulative Spend — Pre vs Post Optimization</h3>
+                    <span class="chart-badge">SUM() OVER</span>
+                </div>
+                <canvas id="spendChart"></canvas>
+            </div>
+            <div class="chart-card" id="optimization">
+                <div class="chart-header">
+                    <h3>📐 LP Feasible Region & Simplex Path</h3>
+                    <span class="chart-badge">Hand-Coded Simplex</span>
+                </div>
+                <canvas id="lpChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Simulation Section ═══ -->
+    <section class="simulation-section" id="simulation">
+        <div class="section-header">
+            <h2>🤖 Agentic Supply Chain Simulation — Port Strike Scenario</h2>
+            <p>Mesa framework multi-agent simulation: Suppliers, Freight Drivers, and Warehouses react to a 14-day port closure</p>
+        </div>
+        <div class="chart-row">
+            <div class="chart-card large">
+                <div class="chart-header">
+                    <h3>📊 Daily Cost Impact — Pre vs Post Optimization</h3>
+                    <div class="strike-legend">
+                        <span class="legend-item normal">● Normal</span>
+                        <span class="legend-item strike">● Port Strike</span>
+                        <span class="legend-item recovery">● Recovery</span>
+                    </div>
+                </div>
+                <canvas id="simulationChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>🚛 Delivery Performance</h3>
+                </div>
+                <canvas id="delayChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ Allocation Table ═══ -->
+    <section class="table-section">
+        <div class="section-header">
+            <h2>📋 Optimal Resource Allocation Detail</h2>
+        </div>
+        <div class="table-container">
+            <table id="allocationTable">
+                <thead>
+                    <tr>
+                        <th>Warehouse</th>
+                        <th>Location</th>
+                        <th>Capacity</th>
+                        <th>Pre-Opt Volume</th>
+                        <th>Post-Opt Volume</th>
+                        <th>Cost Savings</th>
+                        <th>Utilization</th>
+                    </tr>
+                </thead>
+                <tbody id="allocationBody">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ═══ Tech Stack Footer ═══ -->
+    <footer class="footer">
+        <div class="tech-stack">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">dbt Core</span>
+            <span class="tech-tag">Mesa</span>
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">GitHub Actions</span>
+            <span class="tech-tag">Chart.js</span>
+            <span class="tech-tag">Linear Programming</span>
+        </div>
+        <p class="footer-text">Predictive Resource Allocation & Agentic Supply Chain Simulation © 2026</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+warehouse_id,name,location,max_capacity,cost_per_unit
+1,West Coast Hub,"Los Angeles, CA",5000,2.50
+2,East Coast Hub,"Newark, NJ",4500,2.80
+3,Central Depot,"Dallas, TX",6000,2.20
+4,Southeast Facility,"Atlanta, GA",3500,2.60
+5,Pacific Northwest,"Seattle, WA",4000,2.40

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.log
+
+# Data (generated)
+data/supply_chain.db
+data/raw/
+data/processed/
+data/exports/*.csv
+data/exports/*.xlsx
+data/exports/*.png
+
+# Dashboard generated data
+dashboard/data/*.json
+
+# dbt
+dbt_supply_chain/target/
+dbt_supply_chain/dbt_packages/
+dbt_supply_chain/logs/
+
+# Docker
+postgres_data/
+
+# Environment
+.env

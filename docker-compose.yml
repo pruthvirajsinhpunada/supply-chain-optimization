@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: supply_chain
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: analytics2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./sql/02_seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U analyst -d supply_chain"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pipeline:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://analyst:analytics2026@postgres:5432/supply_chain
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./dashboard/data:/app/dashboard/data
+    command: >
+      bash -c "
+        echo '🚀 Running optimization pipeline...' &&
+        python -m src.optimizer &&
+        echo '🔬 Running simulation...' &&
+        python -m src.simulation &&
+        echo '📊 Exporting data...' &&
+        python -m src.data_exporter &&
+        echo '✅ Pipeline complete! Open dashboard/index.html to view results.'
+      "
+
+volumes:
+  postgres_data:

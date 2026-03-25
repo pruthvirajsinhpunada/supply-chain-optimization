@@ -1,0 +1,28 @@
+# Core
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.11.0
+matplotlib>=3.7.0
+openpyxl>=3.1.0
+
+# Web Scraping
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Agent-Based Modeling
+mesa>=2.1.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Logging (stdlib, no install needed)
+# Data
+fredapi>=0.5.0
+
+# dbt (install separately)
+# pip install dbt-core dbt-postgres dbt-duckdb

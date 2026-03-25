@@ -1,0 +1,16 @@
+supply_chain:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/supply_chain_dbt.duckdb'
+      threads: 4
+    prod:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: analyst
+      password: analytics2026
+      dbname: supply_chain
+      schema: analytics
+      threads: 4
